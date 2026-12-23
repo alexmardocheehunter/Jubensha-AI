@@ -1,0 +1,18 @@
+-- ============================================================================
+-- Jubensha IA — 0004 : nettoyage des comptes anonymes (section 14.2)
+-- À activer dans Supabase (extension pg_cron disponible). Laissé en commentaire
+-- pour que la migration s'applique aussi sur un PostgreSQL sans pg_cron.
+-- ============================================================================
+--
+-- select cron.schedule(
+--   'cleanup-anonymous-users',
+--   '0 3 * * *',
+--   $$
+--     delete from auth.users
+--     where is_anonymous is true
+--       and created_at < now() - interval '30 days';
+--   $$
+-- );
+--
+-- Rappel : les game_players liés sont anonymisés (pseudo conservé, user_id mis à
+-- null par « on delete set null ») afin de garder les statistiques.
